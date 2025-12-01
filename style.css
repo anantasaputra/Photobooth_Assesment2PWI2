@@ -1,0 +1,420 @@
+/* --- GAYA GLOBAL DAN LAYOUT DASAR --- */
+:root {
+    --navy: #001f3f;       /* Biru Navy Gelap */
+    --accent: #0074d9;     /* Biru Cerah (Azure/Dodge Blue) */
+    --light-accent: #33aaff; /* Biru Muda Aksen */
+    --background: #e6eef5; /* Latar Belakang Biru Pucat */
+    --text-color: #4a4a4a;
+    --shadow-color: rgba(0, 31, 63, 0.15);
+}
+
+body { 
+    font-family: 'Arial', sans-serif; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    margin: 0;
+    padding: 30px 20px 50px 20px;
+    background-color: var(--background); 
+}
+
+h1 {
+    color: var(--navy);
+    margin-bottom: 25px;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 5px;
+}
+
+h2 {
+    color: var(--text-color);
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+/* --- SECTION 1: PEMILIHAN FRAME --- */
+.selection-section {
+    width: 90%;
+    max-width: 700px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.frame-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.frame-btn {
+    padding: 8px 15px;
+    border: 2px solid #ddd;
+    border-radius: 20px; 
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.frame-btn.active {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 116, 217, 0.4);
+}
+
+.frame-btn:hover:not(.active) {
+    border-color: var(--light-accent);
+}
+
+
+/* --- SECTION 2: PHOTO BOOTH UTAMA --- */
+.booth-container { 
+    border: 10px solid var(--accent); /* Border booth menggunakan warna aksen biru */
+    border-radius: 15px;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    text-align: center;
+}
+
+.video-wrapper {
+    border-radius: 8px;
+    overflow: hidden; 
+}
+
+video, canvas { 
+    width: 640px; 
+    height: 480px;
+    background-color: #000;
+    display: block;
+}
+
+#takePhotoButton {
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: var(--navy); /* Tombol utama pakai Navy */
+    color: white;
+    border: none;
+    border-radius: 30px; 
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0, 31, 63, 0.3);
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+#takePhotoButton:hover {
+    background-color: #003366; /* Navy sedikit lebih gelap */
+    transform: translateY(-2px);
+}
+
+#takePhotoButton:active {
+    transform: translateY(0);
+}
+
+
+/* --- SECTION 3: GALERI FOTO --- */
+.captured-photos {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding-bottom: 50px;
+}
+
+.captured-photo-item {
+    position: relative;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 280px; 
+}
+
+.captured-photo-item img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+/* Tombol Download */
+.captured-photo-item a {
+    padding: 8px 15px;
+    background-color: var(--accent); /* Tombol Download pakai biru aksen */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+.captured-photo-item a:hover {
+    background-color: #0056b3; 
+}
+
+
+/* Tombol Hapus (Retake) */
+.delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: #dc3545; /* Merah untuk Hapus */
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* style.css (Perubahan Kunci) */
+
+/* Atur posisi relatif pada wrapper agar item di dalamnya bisa absolute */
+.video-wrapper {
+    position: relative; /* PENTING */
+    width: 640px; 
+    height: 480px;
+    border-radius: 8px;
+    overflow: hidden; 
+}
+
+/* Video dan Canvas harus mengisi seluruh wrapper */
+video, canvas { 
+    width: 100%; /* Mengisi 640px */
+    height: 100%; /* Mengisi 480px */
+    background-color: #000;
+    display: block;
+}
+
+/* Style untuk Frame Overlay (Preview) */
+#framePreview {
+    position: absolute; /* PENTING: Menumpuk di atas video */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Agar tidak mengganggu interaksi mouse */
+    object-fit: cover; /* Memastikan frame mengisi area dengan benar */
+    opacity: 0; /* Mulai tersembunyi */
+    transition: opacity 0.3s ease; /* Transisi saat frame berubah */
+}
+
+/* ... (Style lainnya tetap sama) ... */
+
+/* Tambahkan di bagian bawah file style.css Anda */
+
+/* Style untuk Dropdown Kamera */
+.camera-select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.camera-select:hover {
+    border-color: var(--light-accent);
+}
+
+.camera-select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 5px rgba(0, 116, 217, 0.3);
+}
+
+/* Tambahkan di bagian bawah style.css */
+
+/* Style untuk Dropdown Kamera */
+.camera-select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.camera-select:hover {
+    border-color: var(--light-accent);
+}
+
+.camera-select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 5px rgba(0, 116, 217, 0.3);
+}
+
+/* Style untuk Timer Countdown Overlay */
+.timer-overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 120px;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Style untuk Strip Progress */
+#stripProgress {
+    background-color: #f0f8ff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+}
+
+#stripPreview {
+    text-align: center;
+}
+
+/* Tambahkan atau update di style.css */
+
+/* --- SECTION 1: PEMILIHAN FRAME & OPSI --- */
+.selection-section {
+    width: 90%;
+    max-width: 700px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.selection-section h3 {
+    color: var(--navy);
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 8px;
+}
+
+.frame-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.frame-btn {
+    padding: 8px 15px;
+    border: 2px solid #ddd;
+    border-radius: 20px; 
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.frame-btn.active {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 116, 217, 0.4);
+}
+
+.frame-btn:hover:not(.active) {
+    border-color: var(--light-accent);
+}
+
+/* Style untuk Dropdown Kamera */
+.camera-select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.camera-select:hover {
+    border-color: var(--light-accent);
+}
+
+.camera-select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 5px rgba(0, 116, 217, 0.3);
+}
+
+/* Style untuk Timer Countdown Overlay */
+.timer-overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 120px;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Style untuk Strip Progress */
+#stripProgress {
+    background-color: #f0f8ff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+}
+
+#stripPreview {
+    text-align: center;
+}
+

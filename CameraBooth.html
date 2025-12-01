@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Webcam Photo Booth - Final UI</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <h1>Amba Booth</h1>
+
+    <!-- SECTION: PEMILIHAN KAMERA -->
+    <div class="selection-section">
+        <h3>🎥 Pilih Kamera:</h3>
+        <select id="cameraSelect" class="camera-select">
+            <option>Memuat kamera...</option>
+        </select>
+    </div>
+
+    <!-- SECTION: FRAME DAN OPSI FOTO (DIGABUNG) -->
+    <div class="selection-section">
+        <h3>🎨 Frame & Opsi Foto:</h3>
+        
+        <!-- Frame Selection -->
+        <div style="margin-bottom: 20px;">
+            <p style="margin-bottom: 10px; font-weight: bold; color: var(--text-color);">Pilih Frame:</p>
+            <div id="frameSelection" class="frame-container">
+                <button data-frame-url="" class="frame-btn active">✖ Tanpa Frame</button>
+                <button data-frame-url="frames/Frame_Pink.png" class="frame-btn">💕 Frame Pink</button> 
+                <button data-frame-url="frames/frame-gold.png" class="frame-btn">✨ Frame Emas</button>
+                <button data-frame-url="frames/frame-strip.png" class="frame-btn">🎞️ Frame Strip 6 Foto</button>
+            </div>
+            <p style="margin-top: 10px; font-size: 12px; color: #666;">
+                💡 <strong>Tip:</strong> Untuk mode Photo Strip, gunakan frame khusus ukuran 1280×1440px
+            </p>
+        </div>
+        
+        <!-- Opsi Timer & Strip Mode -->
+        <div style="border-top: 2px solid #e0e0e0; padding-top: 15px;">
+            <p style="margin-bottom: 10px; font-weight: bold; color: var(--text-color);">Opsi Pengambilan:</p>
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="timerCheckbox" style="width: 20px; height: 20px; cursor: pointer;">
+                    <span>⏱️ Aktifkan Timer 3 Detik</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="stripModeCheckbox" style="width: 20px; height: 20px; cursor: pointer;">
+                    <span>📸 Mode Photo Strip (6 Foto: 3 Kiri, 3 Kanan)</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="booth-container">
+        <!-- Timer Countdown Overlay -->
+        <div id="timerCountdown" class="timer-overlay">3</div>
+        
+        <div class="video-wrapper">
+            <video id="liveStream" autoplay muted></video>
+            <img id="framePreview" class="frame-overlay" src="" alt="Frame Preview">
+            <canvas id="photoCanvas" style="display:none;"></canvas> 
+        </div>
+        
+        <button id="takePhotoButton">📸 Ambil Foto Sekarang</button>
+        
+        <!-- Strip Progress -->
+        <div id="stripProgress" style="display: none; margin-top: 20px;"></div>
+        <div id="stripPreview" style="margin-top: 15px;"></div>
+    </div>
+
+    <h2>Galeri Foto (Klik Hapus untuk Retake)</h2>
+    <div id="capturedPhotos" class="captured-photos"></div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
